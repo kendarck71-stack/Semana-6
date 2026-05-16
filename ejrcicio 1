@@ -1,0 +1,21 @@
+# 1. Solicitar la etiqueta de rastreo al usuario
+codigo_rastreo = input("Por favor, ingrese el código de rastreo (Formato: AÑO-CATEGORÍA-PAÍS): ")
+
+# 2. Validación de seguridad (si está vacío)
+# En Python, una cadena vacía "" se evalúa como False en un contexto booleano.
+if not codigo_rastreo:
+    print("Error: El código de rastreo no puede estar vacío. Programa finalizado.")
+else:
+    # 3. Extraer la categoría utilizando Slicing (segmentación)
+    # Buscamos las posiciones de los guiones para que funcione con cualquier longitud de palabra
+    primer_guion = codigo_rastreo.find("-")
+    segundo_guion = codigo_rastreo.find("-", primer_guion + 1)
+    
+    # Extraemos el texto que está entre ambos guiones
+    categoria = codigo_rastreo[primer_guion + 1 : segundo_guion]
+    print(f"Categoría del paquete: {categoria}")
+    
+    # 4. Operador Ternario para determinar la ruta
+    # Evaluamos si los últimos 2 caracteres corresponden a tu país (usaremos "SV" como el ejemplo)
+    ruta = "Ruta Local" if codigo_rastreo.endswith("SV") else "Ruta Internacional"
+    print(f"Tipo de envío: {ruta}")

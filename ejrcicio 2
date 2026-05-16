@@ -1,0 +1,36 @@
+from decimal import Decimal, InvalidOperation
+
+# Inicializamos el total acumulado como un objeto Decimal
+total_acumulado = Decimal('0.00')
+
+print("--- Terminal de Cobro Seguro (Precisión Bancaria) ---")
+print("Ingrese los precios de los productos. Ingrese '0' para finalizar.\n")
+
+while True:
+    entrada = input("Ingrese el precio del producto: ").strip()
+    
+    # Condición de salida: si el usuario ingresa exactamente '0'
+    if entrada == '0':
+        break
+        
+    try:
+        # Convertimos la entrada a Decimal. 
+        # Nota: Pasamos el string directamente a Decimal para mantener la precisión total.
+        precio = Decimal(entrada)
+        
+        # Validamos que no se ingresen números negativos (opcional pero recomendado para cobros)
+        if precio < 0:
+            print("Advertencia: No se permiten precios negativos. Intente de nuevo.")
+            continue
+            
+        # Acumulamos el precio al total
+        total_acumulado += precio
+        
+    except (ValueError, InvalidOperation):
+        # Capturamos ValueError e InvalidOperation (específica de la clase Decimal)
+        # si el usuario ingresa texto no válido como "hola" o "12.3.4"
+        print("Advertencia: Entrada no válida. Por favor, ingrese un número numérico válido.")
+
+print("\n--- Compra Finalizada ---")
+# Mostramos el total acumulado usando un f-string
+print(f"El total acumulado de la cuenta es: ${total_acumulado}")

@@ -1,0 +1,20 @@
+print("--- Iniciando Auditoría de Registros ---")
+
+# 1. Crear un bucle que recorra un rango de 1 a 50 (inclusive)
+for id_registro in range(1, 51):
+    
+    # 2. Protocolo de Parada: Brecha de seguridad en el ID 42
+    # Se evalúa primero para evitar que otros filtros lo salten accidentalmente
+    if id_registro == 42:
+        print(f"\n[!!!] AMENAZA DE SEGURIDAD DETECTADA en el registro ID: {id_registro}")
+        print("Deteniendo la auditoría inmediatamente. Protocolo de bloqueo activado.")
+        break  # Rompe y finaliza el bucle for por completo
+        
+    # 3. Filtro de Omisión: Registro corrupto (múltiplos de 3)
+    if id_registro % 3 == 0:
+        continue  # Salta el resto del código de esta iteración y pasa al siguiente número
+        
+    # 4. Caso por defecto: Procesamiento exitoso
+    print(f"Procesando registro ID: {id_registro}")
+
+print("\n--- Auditoría Finalizada ---")

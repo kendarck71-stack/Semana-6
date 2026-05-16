@@ -1,0 +1,30 @@
+print("--- Sistema de Anonimización de Usuarios ---")
+
+# 1. Solicitar el nombre completo (Nombre y Apellido)
+nombre_completo = input("Ingrese su nombre y apellido completo: ").strip()
+
+# 2. Convertir en lista y aplicar Slicing con paso negativo para invertir el orden
+palabras_originales = nombre_completo.split()
+# El slicing [::-1] da vuelta los elementos: el apellido pasa a estar primero
+palabras_invertidas = palabras_originales[::-1]
+
+print("\n--- Nombre Procesado por Privacidad ---")
+
+# 3. Implementar el bucle for anidado
+# El primer bucle recorre cada palabra de la lista invertida (ej: ['Sorto', 'Kevin'])
+for palabra in palabras_invertidas:
+    
+    # Creamos una lista temporal para guardar las letras con su formato
+    letras_formateadas = [2]
+    
+    # El segundo bucle recorre cada letra de la palabra actual
+    for letra in palabra:
+        letras_formateadas.append(letra)
+        
+    # Unimos las letras de la palabra usando un punto como separador
+    # y dejamos un espacio al final para separar el Apellido del Nombre
+    resultado_palabra = ".".join(letras_formateadas)
+    print(resultado_palabra, end="   ")
+
+# Imprime un salto de línea estético al final del programa
+print()
